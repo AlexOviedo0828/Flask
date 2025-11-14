@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editar</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-light">
+    <main class="container py-5" style="max-width: 600px">
+      <div class="card shadow-sm">
+        <div
+          class="card-header d-flex justify-content-between align-items-center"
+        >
+          <h5 class="mb-0">Editar Evento</h5>
+          <a href="/eventos" class="btn btn-sm btn-outline-secondary">Volver</a>
+        </div>
+        <div class="card-body">
+          <form action="/actualizar/{{ e.id }}" method="POST">
+            <div class="mb-3">
+              <label class="form-label">Nombre del evento</label>
+              <input
+                class="form-control"
+                name="nombre_evento"
+                value="{{ e.nombre_evento }}"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Ubicación</label>
+              <input
+                class="form-control"
+                name="ubicacion"
+                value="{{ e.ubicacion }}"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Fecha</label>
+              <input
+                class="form-control"
+                type="date"
+                name="date"
+                value="{{ e.date }}"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Detalles</label>
+              <textarea class="form-control" name="details" rows="3" required>
+{{ e.details }}</textarea
+              >
+            </div>
+            <button class="btn btn-success w-100">Guardar cambios</button>
+          </form>
+        </div>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

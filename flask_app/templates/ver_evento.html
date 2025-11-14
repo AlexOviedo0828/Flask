@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ver evento</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-light">
+    <main class="container py-5" style="max-width: 700px">
+      <div class="card shadow-sm">
+        <div
+          class="card-header d-flex justify-content-between align-items-center"
+        >
+          <h5 class="mb-0">{{ e.nombre_evento }}</h5>
+          <a href="/eventos" class="btn btn-sm btn-outline-secondary">Volver</a>
+        </div>
+        <div class="card-body">
+          <p><strong>Ubicación:</strong> {{ e.ubicacion }}</p>
+          <p><strong>Fecha:</strong> {{ e.date }}</p>
+          <p><strong>Detalles:</strong> {{ e.details }}</p>
+          <div class="d-flex justify-content-end gap-2">
+            <a class="btn btn-sm btn-outline-primary" href="/editar/{{ e.id }}"
+              >Editar</a
+            >
+            <a
+              class="btn btn-sm btn-outline-danger"
+              href="/borrar/{{ e.id }}"
+              onclick="return confirm('¿Borrar este evento?');"
+              >Borrar</a
+            >
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
